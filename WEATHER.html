@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weathercast — Weather</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Syne+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body class="weather-sunny">
+
+    <div class="bg-layer" id="bgLayer"></div>
+    <div class="bg-particles" id="bgParticles"></div>
+    <div class="noise-overlay"></div>
+
+    <div class="app-container">
+
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-mark"><img src="weather.png" alt="" width="5%"></span>
+                <span class="logo-text">Weathercast</span>
+            </div>
+
+            <div class="search-zone">
+                <div class="search-box" id="searchBox">
+                    <i class="fa fa-search search-icon"></i>
+                    <input type="text" id="cityInput" placeholder="Search city…" autocomplete="off" spellcheck="false" />
+                    <button id="searchBtn" aria-label="Search">GO</button>
+                </div>
+                <div class="error-msg" id="errorMsg">City not found. Try again.</div>
+            </div>
+
+            <div class="unit-toggle">
+                <button id="unitBtn" class="unit-btn">°F</button>
+            </div>
+        </header>
+
+        <div class="loading-screen" id="loadingScreen">
+            <div class="loader">
+                <div class="loader-ring"></div>
+                <div class="loader-ring"></div>
+                <div class="loader-ring"></div>
+            </div>
+            <p class="loader-text">FETCHING ATMOSPHERE</p>
+        </div>
+
+        <main class="weather-main" id="weatherMain">
+
+            <section class="hero-panel">
+                <div class="city-info">
+                    <h1 class="city-name" id="cityName">New York</h1>
+                    <p class="country-label" id="countryLabel">USA</p>
+                </div>
+
+                <div class="weather-icon-wrap"> 
+                    <div class="weather-icon-stage" id="iconStage"></div>
+                </div>
+
+                <div class="temp-display">
+                    <span class="temp-value" id="tempValue">22</span>
+                    <span class="temp-unit" id="tempUnit">°C</span>
+                </div>
+
+                <div class="condition-label" id="conditionLabel">Clear Sky</div>
+                <div class="datetime" id="datetime"></div>
+            </section>
+
+            <section class="details-panel">
+
+                <div class="detail-card">
+                    <div class="card-icon"><i class="fa fa-temperature-half"></i></div>
+                    <div class="card-content">
+                        <span class="card-label">Feels Like</span>
+                        <span class="card-value" id="feelsLike">25°C</span>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="card-icon"><i class="fa fa-droplet"></i></div>
+                    <div class="card-content">
+                        <span class="card-label">Humidity</span>
+                        <span class="card-value" id="humidity">60%</span>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="card-icon"><i class="fa fa-wind"></i></div>
+                    <div class="card-content">
+                        <span class="card-label">Wind Speed</span>
+                        <span class="card-value" id="windSpeed">10 km/h</span>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="card-icon"><i class="fa fa-eye"></i></div>
+                    <div class="card-content">
+                        <span class="card-label">Visibility</span>
+                        <span class="card-value" id="visibility">15 km</span>
+                    </div>
+                </div>
+
+                <div class="quick-cities">
+                    <p class="quick-label">QUICK ACCESS</p>
+                    <div class="city-pills" id="cityPills">
+                        <button class="pill active" data-city="new york">NYC</button>
+                        <button class="pill" data-city="london">LDN</button>
+                        <button class="pill" data-city="tokyo">TKY</button>
+                        <button class="pill" data-city="dubai">DXB</button>
+                        <button class="pill" data-city="moscow">MSC</button>
+                        <button class="pill" data-city="mumbai">MUM</button>
+                        <button class="pill" data-city="paris">PAR</button>
+                        <button class="pill" data-city="sydney">SYD</button>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
